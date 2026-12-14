@@ -32,7 +32,6 @@
       margin: 0 auto;
       padding: 12px;
     }
-    /* 上部サマリー（固定） */
     .summary-sticky {
       position: sticky;
       top: 0;
@@ -85,8 +84,6 @@
       line-height: 1.6;
     }
     .breakdown.open { display: block; }
-
-    /* カード共通 */
     .card {
       background: var(--card);
       border-radius: 16px;
@@ -100,8 +97,6 @@
       margin: 0 0 10px;
       color: var(--muted);
     }
-
-    /* よく使う項目チップ */
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -118,8 +113,6 @@
       cursor: pointer;
     }
     .chip:active { background: #e2e8f0; }
-
-    /* 入力フォーム */
     .input-row {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -129,7 +122,7 @@
     input[type="text"], input[type="number"], input[type="date"] {
       width: 100%;
       padding: 12px;
-      font-size: 16px; /* iOS自動ズーム防止 */
+      font-size: 16px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
@@ -154,8 +147,6 @@
       padding: 8px 10px;
       font-size: 14px;
     }
-
-    /* 2つの大きな登録ボタン */
     .btn-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -174,8 +165,6 @@
     .btn-payer:active { transform: scale(0.98); opacity: 0.9; }
     .btn-keisuke { background: var(--keisuke); }
     .btn-asami { background: var(--asami); }
-
-    /* 履歴リスト */
     .history-header {
       display: flex;
       justify-content: space-between;
@@ -239,8 +228,6 @@
     }
     .btn-mini:active { background: #e2e8f0; }
     .btn-del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
-
-    /* トースト通知 */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -263,7 +250,6 @@
 <body>
 
   <div class="container">
-    <!-- 上部固定サマリー -->
     <div class="summary-sticky">
       <div class="summary-top">
         <div>
@@ -284,11 +270,246 @@
       </div>
     </div>
 
-    <!-- クイック入力フォーム -->
     <div class="card">
       <div class="card-title">新規立て替えを追加</div>
       <div class="chips">
         <button type="button" class="chip" onclick="setItem('スーパー')">スーパー</button>
         <button type="button" class="chip" onclick="setItem('西松屋')">西松屋</button>
         <button type="button" class="chip" onclick="setItem('薬局')">薬局</button>
-        <button type="button" class="chip" onclick="setItem
+        <button type="button" class="chip" onclick="setItem('ガソリン')">ガソリン</button>
+        <button type="button" class="chip" onclick="setItem('100均')">100均</button>
+        <button type="button" class="chip" onclick="setItem('外食')">外食</button>
+      </div>
+      <div class="input-row">
+        <input type="text" id="itemInput" placeholder="品目（例：スーパー）" />
+        <input type="number" id="amountInput" inputmode="numeric" placeholder="金額（円）" />
+      </div>
+      <div class="date-row">
+        <label for="dateInput">日付</label>
+        <input type="date" id="dateInput" />
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-payer btn-keisuke" onclick="addExpense('けいすけ')">けいすけが立替</button>
+        <button type="button" class="btn-payer btn-asami" onclick="addExpense('あさみ')">あさみが立替</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="history-header">
+        <span class="card-title" style="margin:0;">立て替え履歴（新しい順）</span>
+        <button class="btn-mini" onclick="loadExpenses()">🔄 更新</button>
+      </div>
+      <div id="historyList">
+        <div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">読み込み中...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const config = window.APP_CONFIG || {};
+    const SUPABASE_URL = config.SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY || '';
+    const INITIAL_CARRYOVER = Number(config.INITIAL_CARRYOVER ?? 27017);
+
+    let db = null;
+    if (SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    function setTodayDate() {
+      const now = new Date();
+      const jst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+      document.getElementById('dateInput').value = jst.toISOString().split('T')[0];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function toggleBreakdown() {
+      document.getElementById('breakdownBox').classList.toggle('open');
+    }
+
+    function setItem(name) {
+      document.getElementById('itemInput').value = name;
+      document.getElementById('amountInput').focus();
+    }
+
+    function formatYen(num) {
+      return '¥' + Math.round(num).toLocaleString('ja-JP');
+    }
+
+    async function loadExpenses() {
+      const listEl = document.getElementById('historyList');
+      if (!db) {
+        listEl.innerHTML = '<div style="color:#dc2626; font-size:13px; padding:12px;">※ config.js 内の SUPABASE_URL と SUPABASE_ANON_KEY を設定してください。</div>';
+        return;
+      }
+
+      const { data, error } = await db
+        .from('couple_expenses')
+        .select('*')
+        .order('expense_date', { ascending: false })
+        .order('id', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = `<div style="color:#dc2626; font-size:13px;">読み込みエラー: ${error.message}</div>`;
+        return;
+      }
+
+      let kSum = 0;
+      let aSum = 0;
+
+      if (!data || data.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">新規の立て替えはまだありません</div>';
+      } else {
+        listEl.innerHTML = data.map(row => {
+          if (row.payer === 'けいすけ') kSum += row.amount;
+          else aSum += row.amount;
+
+          const isKeisuke = row.payer === 'けいすけ';
+          const nextPayer = isKeisuke ? 'あさみ' : 'けいすけ';
+          return `
+            <div class="history-item">
+              <div class="item-left">
+                <div class="item-meta">
+                  <span class="badge ${isKeisuke ? 'badge-keisuke' : 'badge-asami'}">${row.payer}</span>
+                  <span class="item-date">${row.expense_date.replace(/-/g, '/')}</span>
+                </div>
+                <div class="item-name">${escapeHtml(row.item)}</div>
+              </div>
+              <div class="item-right">
+                <div class="item-amount">${formatYen(row.amount)}</div>
+                <div class="item-actions">
+                  <button class="btn-mini" onclick="swapPayer(${row.id}, '${nextPayer}')">⇄ ${nextPayer}へ</button>
+                  <button class="btn-mini" onclick="editItem(${row.id}, '${escapeHtml(row.item)}', ${row.amount})">編集</button>
+                  <button class="btn-mini btn-del" onclick="deleteExpense(${row.id}, '${escapeHtml(row.item)}')">削除</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const totalDiff = INITIAL_CARRYOVER + kSum - aSum;
+      const half = Math.round(Math.abs(totalDiff) / 2);
+
+      document.getElementById('newKeisukeSum').textContent = formatYen(kSum);
+      document.getElementById('newAsamiSum').textContent = formatYen(aSum);
+      document.getElementById('totalDiffDisplay').textContent = (totalDiff < 0 ? '-' : '') + formatYen(Math.abs(totalDiff));
+
+      const settleEl = document.getElementById('settleDisplay');
+      if (totalDiff > 0) {
+        settleEl.textContent = `あさみ → けいすけ ${formatYen(half)}`;
+      } else if (totalDiff < 0) {
+        settleEl.textContent = `けいすけ → あさみ ${formatYen(half)}`;
+      } else {
+        settleEl.textContent = '差額なし（¥0）';
+      }
+    }
+
+    async function addExpense(payer) {
+      if (!db) {
+        alert('config.js の設定を確認してください');
+        return;
+      }
+      const item = document.getElementById('itemInput').value.trim();
+      const amount = Number(document.getElementById('amountInput').value);
+      const expense_date = document.getElementById('dateInput').value;
+
+      if (!item) {
+        alert('品目を入力してください');
+        return;
+      }
+      if (!amount || amount <= 0) {
+        alert('金額を正しく入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .insert([{ expense_date, payer, item, amount }]);
+
+      if (error) {
+        alert('登録エラー: ' + error.message);
+        return;
+      }
+
+      document.getElementById('itemInput').value = '';
+      document.getElementById('amountInput').value = '';
+      showToast(`${payer}の立替（${item} ${formatYen(amount)}）を追加しました`);
+      loadExpenses();
+    }
+
+    async function swapPayer(id, nextPayer) {
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ payer: nextPayer })
+        .eq('id', id);
+
+      if (error) {
+        alert('更新エラー: ' + error.message);
+        return;
+      }
+      showToast(`支払者を「${nextPayer}」に変更しました`);
+      loadExpenses();
+    }
+
+    async function editItem(id, currentItem, currentAmount) {
+      const newItem = prompt('品目を修正:', currentItem);
+      if (newItem === null || newItem.trim() === '') return;
+      const newAmountStr = prompt('金額（半角数字）を修正:', currentAmount);
+      if (newAmountStr === null) return;
+      const newAmount = Number(newAmountStr);
+      if (!newAmount || newAmount <= 0) {
+        alert('金額は1以上の半角数字で入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ item: newItem.trim(), amount: newAmount })
+        .eq('id', id);
+
+      if (error) {
+        alert('修正エラー: ' + error.message);
+        return;
+      }
+      showToast('内容を修正しました');
+      loadExpenses();
+    }
+
+    async function deleteExpense(id, item) {
+      if (!confirm(`「${item}」を削除しますか？`)) return;
+      const { error } = await db
+        .from('couple_expenses')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('削除エラー: ' + error.message);
+        return;
+      }
+      showToast('削除しました');
+      loadExpenses();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    setTodayDate();
+    loadExpenses();
+  </script>
+</body>
+</html>
