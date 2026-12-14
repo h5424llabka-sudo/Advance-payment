@@ -1,3 +1,1859 @@
+
+Gemini
+チャットを新規作成
+ライブラリ
+画像
+スケジュール設定済み
+学生
+
+その他
+ノートブックを新規作成
+Oita Family Trip Itinerary and Photography Guide
+Isaac Sim基礎解説：概要とUSD活用マニュアル
+Treasured Qualities of Asami
+すべてのノートブック
+植物育成ライトの安価な選び方
+レベッカ第74章の攻略テキスト翻訳
+2歳児向け室内遊び場リスト
+卵アレルギー表示と原材料について
+大量不要服のリメイク活用術
+お掃除
+家庭菜園で始める夏野菜栽培
+100切りゴルフ戦略：パターとドライバー改善
+センサーによるボール距離推定
+離乳食レシピ
+写真活用スマホRPGの調査と分析
+写真と位置情報を活用したゲーム開発のブレスト
+2歳児と行く大分旅行プラン提案
+バッチプラントとサプライチェーン戦略
+2歳児連れ長崎2泊3日旅行プラン
+OpenSCAD センサー固定治具設計
+アメリカ打ち合わせ
+Isaac Simでの衝突判定と可視化
+Isaac Simでメッシュ数を確認
+Fix Externally Managed Python Environment
+Isaac Sim cuRobo 詳細解説
+3Dプリンターで帽子型ボウル作成
+# 目的 スマートフォン（iOS/Android）の単眼カメラを用いて、ゴルフのパッティングの「球の移動距離（および初速）」を推定するアプリの開発を検討しています。 画像処理・コンピュータビジョン（CV）・スポーツテックの観点から、既存の類似事例や実装に必要な技術要件について、最新のWeb情報をリサーチし、技術仕様の検討に必要な情報を網羅的にまとめてください。 # リサーチ項目 1. 既存事例・論文・類似アプリの調査    - 単眼スマホカメラを使ってゴルフのパッティング距離やボール軌跡、初速などを測定・推定している既存のスマホアプリ、研究論文、特許、オープンソースプロジェクト（GitHub等）の事例を挙げてください。    - それぞれどのような方式（カメラの配置や処理技術）を採用しているかを簡潔に解説してください。 2. カメラの設置条件（画角・設置位置）    - ボールとスマホの最適な配置（例：真上から見下ろす俯瞰型、ボールの後方/側面に置く三脚固定型、地上直置きなど）ごとのメリット・デメリットを比較してください。    - ボールの回転や正確な移動距離（ピクセルから実寸への変換）を計測する上で、最も現実的かつ精度が出やすい設置位置とカメラアングルを提唱してください。 3. フレームレート（FPS）とシャッタースピードの要件    - パッティングの初速（一般的に約1.0m/s〜4.0m/s程度）をトラッキングするために必要な最小/推奨FPS（例: 60fps, 120fps, 240fps）を論理的に解説してください。    - モーションブルー（ブレ）を抑えてボールを識別するための適切なシャッタースピード設定や、カメラAPIでの制御方法の要件について記載してください。 4. キャリブレーション（位置・実寸法換算）方法    - カメラのピクセル座標を現実世界の距離（mm/cm）に変換するためのキャリブレーション手法の候補を挙げてください。    - 例：ゴルフボールの既知の直径（42.67mm）を利用した自動スケーリング、Marker（マーカー）の配置、ホモグラフィ変換（Planar Homography）などの適用可否と具体的な手順。 5. 距離推定・トラッキングのアルゴリズム    - スマホローカル（またはエッジ処理）で動作可能な軽量かつ高精度なボール検出・追跡アルゴリズムを提案してください。      - 例：Color Thresholding + Hough Circle Transform、YOLOv8-nanoなどの軽量学習モデル、Optical Flow、Sort/ByteTrackなどのトラッキング手法。    - ボールが静止するまでの「全体の移動距離」を推定するためのアプローチ（フレームごとの移動量の積算、または初速＋摩擦係数による物理モデルでの距離算出など）の長短を比較してください。 6. 実装上の課題と対策    - 屋外/屋内での照度変化、芝生（グリーン）とボールのコントラスト、スマホの加熱・バッテリー消費、カメラの揺れといった現実的な課題に対する回避・補正策を記載してください。 # 出力形式 - 箇条書きや比較表を活用し、エンジニアがそのまま技術選定・設計（PoC作成）の参考にできる技術仕様書風のフォーマットで出力してください。 - 参照したWebサイト、論文、GitHubリポジトリ、アプリのURLや名称がある場合は明記してください。
+ゴルフボールトラッキングと距離推定
+低コストな花壇の雑草対策
+curoboインストール時の依存関係エラー
+LDKインテリア提案：整理と装飾
+バーベキュー献立提案：簡単・卵不使用
+生ごみ処理機 おすすめ商品調査
+プロトリーフ室内観葉・多肉の土
+ミーティングメモ翻訳とレイアウト最適化
+2日分の作り置きレシピ
+育てやすい多年草で長く花を楽しむ
+ローカル写真評価Webアプリ化
+写真レビューAI開発ステップ1
+Stable Diffusionで犬に火と防具を追加
+夫婦の立て替え用のスプレッドシートを作成して 現在は添付のように、項目と金額を書いて、それぞれの合計金額、差額(夫－妻)が表示される。 項目が長くなるといちいち下までいって記入しないといけないので、上
+2歳息子のクリスマスプレゼント候補
+洗剤の使用可否について
+新幹線の乗車方法
+光速とロケットの速度比較
+Museで懸賞応募自動化
+観葉植物の成長促進と冬越し対策
+ニコンのキャンペーン・クーポン情報
+牛乳定期便の最安比較
+写真用プレートの自作方法
+味噌トンテキの味変調味料
+ヨーグルトの作り方（家電なし）
+家計簿アプリとGoogle Play
+Lightroom画像容量削減
+ローカルイベント検索アプリ仕様
+三角コーナーの臭い対策おすすめ
+クリスマス遊園地30選
+膝の擦り傷の処置
+ゴミ箱の複数分別グッズ
+副業の確定申告が必要な条件
+アズマジック人工大理石への使用
+カメラメーカー年収ランキング
+一眼レフとミラーレスの比較
+AIエージェントMUSEの機能と特徴
+Eチケットの乗車券確認
+EC2のUbuntuでBlenderが見つからない時の対処法
+浴槽の排水口に髪の毛が溜まるのを防ぐ方法
+風邪の時の栄養ドリンクの選び方
+体調不良で電車を止めた場合の賠償金について
+ショップへの返信案作成
+スクールゾーンでの通行禁止違反と今後の対応
+コーヒーかすで作る最強オムツ消臭剤
+オーブンでピタパンを膨らませるコツ
+換気扇カバーの外し方
+風邪の時に効く栄養満点レシピ
+自転車ペダル周辺の異音の原因と対処法
+カナイエイタの入出金取引履歴集計
+Gemini との会話
+夫婦の立て替え用のスプレッドシートを作成して
+
+現在は添付のように、項目と金額を書いて、それぞれの合計金額、差額(夫－妻)が表示される。
+
+項目が長くなるといちいち下までいって記入しないといけないので、上部に項目、金額入れる欄があって、それが自動的にリストに追加され、合計金額と差額が計算されるようにしたい。
+
+作ってもらうスプレッドシートには、この添付の差額分も考慮したものにして
+
+添付の「立替2」の差額 46,017円 を初期の繰越差額として組み込み、上部から入力・集計ができる夫婦立て替え管理用スプレッドシートを作成しました。
+
+夫婦立て替え管理表
+
+Google スプレッドシート のアイコン
+夫婦立て替え管理表
+ Google スプレッドシート 
+シートの構成とポイント
+上部固定エリア（1〜10行目）：下にスクロールしても常に表示されるようウィンドウ枠を固定しています。
+
+前回繰越差額（46,017円）：「立替2」の確定分（けいすけ合計 1,291,920円 − あさみ合計 1,265,830円 ＋ 前回繰越 old 19,927円 ＝ 46,017円）を初期値として設定しています。
+
+自動集計サマリー：履歴リスト（11〜1000行目）に追加された新規分の「けいすけ合計」「あさみ合計」を SUM で自動集計し、「総合差額（けいすけ－あさみ）」と「精算目安（折半額・初期値 23,009円）」をリアルタイムで算出します。
+
+クイック入力欄（8行目）：「日付」「支払者（けいすけ／あさみのプルダウン）」「品目」「金額」「備考」を上部にまとめています。
+
+上部入力からリストへ自動追加する方法
+Googleスプレッドシート標準の数式だけでは「入力セルを自動で空にして下の表へ追記する」動作ができないため、2つ目のタブ 「使い方・自動追加スクリプト」 に、そのままコピペして使えるGoogle Apps Scriptのコード（addExpenseEntry）と手順を記載しています。
+
+PCでスプレッドシートを開き、メニューの 「拡張機能」＞「Apps Script」 を開く。
+
+「使い方・自動追加スクリプト」タブにあるコードを貼り付けて保存する。
+
+シート上に図形描画で「追加」ボタンを作成し、スクリプト addExpenseEntry を割り当てる。
+
+これで、8行目の入力欄に品目と金額を入れて「追加」ボタンを押すだけで、下の履歴リストの最上段（11行目）に自動挿入され、入力欄がリセットされます。スマホからスクリプトなしで運用する場合は、11行目（履歴の最上段）を長押し＞「上に1行挿入」 して入力すれば、上部の合計と差額がそのまま自動更新されます。
+
+スマホでできますか
+
+スマホで運用します
+
+はい、スマホ（Googleスプレッドシートアプリ）で運用できます。
+
+スマホアプリでは「図形ボタン」が押せない仕様のため、先ほどのシートをスマホのタップ操作だけで自動追加できるチェックボックス方式にアップデートしました。
+
+夫婦立て替え管理表
+
+Google スプレッドシート のアイコン
+夫婦立て替え管理表
+ Google スプレッドシート 
+スマホでの運用方法（2パターン）
+1. チェックボックスで自動追加（おすすめ・日々の入力はスマホのみ）
+スマホからF8セルの「追加実行」チェックボックスをタップするだけで、8行目に入力した内容が下のリスト最上段（11行目）へ自動追加され、入力欄が空に戻ります。
+
+初期設定（最初の1回だけPCのブラウザで実施）：
+
+PCでシートを開き、メニューの 「拡張機能」＞「Apps Script」 を開く。
+
+2つ目のタブ 「使い方・自動追加スクリプト」 にある onEdit 用のコードを貼り付けて保存（Ctrl+S / Cmd+S）する。
+
+ボタンの割り当てなどは不要です。保存した瞬間から、スマホアプリでF8のチェックボックスをタップすると裏側で自動実行されます。
+
+2. PCを一切使わずにスマホだけで完結させる場合
+スクリプトを設定しなくても、以下の手順ならスマホアプリだけでそのまま使えます。
+
+履歴リストの一番上（11行目の行番号）をタップして 「上に1行挿入」 を選ぶ。
+
+空いた11行目に品目と金額を入力する（上部の合計金額・差額は自動計算されます）。
+
+さらに使いやすくするために、スマホのホーム画面に置ける専用の入力画面（Googleフォーム連携）も作成できますが、まずはこのシートの形式で試してみますか？
+
+日付が一日ずれている
+
+12/14なのに12/13になっている
+
+原因は、スプレッドシートのタイムゾーン設定が標準時（GMT/UTC）になっていたため、日本時間の午前0時〜午前9時のあいだ前日（12/13）と判定されていたことです。
+
+タイムゾーンを日本標準時（Asia/Tokyo）に変更し、日付表示とスクリプトの日付処理を修正しました。
+
+夫婦立て替え管理表
+
+Google スプレッドシート のアイコン
+夫婦立て替え管理表
+ Google スプレッドシート 
+修正した内容と確認手順
+スプレッドシートのタイムゾーン修正
+
+シート自体のタイムゾーンを Asia/Tokyo（日本標準時）に変更しました。
+
+確認方法：「立て替え管理」タブを開き、A8 セル（日付欄）が 2026/12/14 になっていることを確認してください（アプリ上で古い表示が残っている場合は、画面を下に引っ張って再読み込みしてください）。
+
+スクリプト内の日付処理を日本時間基準に更新
+
+「使い方・自動追加スクリプト」タブ内のコードも、タイムゾーンに左右されず日本時間（"Asia/Tokyo"）で日付を取得・リセットする形式に修正しました。
+
+確認方法：すでにApps Scriptへコードを貼り付け済みの場合は、「使い方・自動追加スクリプト」タブの新しいコードをコピーして上書き保存し、テスト入力で 2026/12/14 として履歴に追加されるか確認してください。
+
+構文エラー: SyntaxError: missing ) after argument list 行: 60 ファイル: コード.gs
+
+60行目と62行目で、タイムゾーンと日付フォーマットを囲むダブルクォーテーションが二重（""Asia/Tokyo""、""yyyy/MM/dd""）になっていることが原因です。
+
+スプレッドシート側の「使い方・自動追加スクリプト」タブ内のコードも修正済みですが、いま開いている Apps Script エディタ上では以下の手順ですぐに直せます。
+
+60行目と62行目の二重引用符をシングルクォーテーション（'）に書き換える
+60〜63行目を以下のコードに置き換えてください。
+
+JavaScript
+const todayStr = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd');
+const entryDate = (dateVal instanceof Date && !isNaN(dateVal))
+  ? Utilities.formatDate(dateVal, 'Asia/Tokyo', 'yyyy/MM/dd')
+  : todayStr;
+確認ポイント: 60行目と62行目の Asia や yyyy の下に表示されていた赤い波線が消えていれば修正完了です。
+
+保存する
+エディタ上部の保存アイコン（フロッピーディスクのマーク）をクリックするか、Ctrl + S（Macは Cmd + S）を押します。
+確認ポイント: 画面下に「構文エラー」の赤帯が出ず、保存アイコンがグレーアウトすれば正常に保存されています（onEdit 関数は上部メニューの「実行」ボタンから手動実行するとイベント引数が空になるため、保存するだけで有効になります）。
+
+動作テストを行う
+「立て替え管理」シートに戻り、8行目にテスト用の支払者・品目・金額を入れて F8のチェックボックス をタップします。
+確認ポイント: 11行目（履歴の最上段）に 2026/12/14 の日付で新しい行が追加され、8行目の入力欄がクリアされれば設定完了です。
+
+夫婦立て替え管理表
+
+Google スプレッドシート のアイコン
+夫婦立て替え管理表
+ Google スプレッドシート 
+合計が変わらない
+
+原因は、履歴リストの11行目（一番上）に新しい行を挿入するたびに、B3・C3 の合計数式（=SUM(C11:C1000)）の開始行が自動的に C12、C13… と下へずれてしまい、新しく追加された11行目が集計範囲から外れていたことです。
+
+スプレッドシート側の数式とスクリプトコードを修正しました。
+
+夫婦立て替え管理表
+
+Google スプレッドシート のアイコン
+夫婦立て替え管理表
+ Google スプレッドシート 
+修正した内容と確認手順
+合計セルの集計範囲を修正済み（シート側）
+
+B3（今回 けいすけ合計）を =SUM(C10:C1000)、C3（今回 あさみ合計）を =SUM(E10:E1000) に変更しました。見出し行（10行目）から範囲を始めることで、11行目に新しい行を挿入しても常に集計対象に含まれるようになります。
+
+確認方法：「立て替え管理」タブを開き、すでにテスト入力した行が残っている場合や新しく追加した場合に、B3・C3 の合計と D3 の差額が連動して変わることを確認してください。
+
+Apps Scriptコードの更新（PCブラウザから1回のみ）
+
+念のためスクリプト実行時にも金額を数値として書き込み、B3・C3 の数式が崩れないよう「使い方・自動追加スクリプト」タブのコード（B21セル）も更新しました。
+
+反映手順：
+
+スプレッドシートの 「使い方・自動追加スクリプト」 タブを開き、B21 セルのコードをコピーします。
+
+メニューの 「拡張機能」＞「Apps Script」 を開き、既存のコードをすべて消して貼り付けます。
+
+保存アイコン（Ctrl + S / Cmd + S）を押します。
+
+確認方法：8行目にテストデータを入れて F8のチェックボックス をタップし、11行目に追加された金額がそのまま上部の「今回 けいすけ合計」「総合差額」に反映されれば完了です。
+
+スマホだと支払者の選択ができない
+
+スマホ版のGoogleスプレッドシートアプリでは、「ウィンドウ枠固定」の範囲内にあるプルダウンメニューがタップに反応しない仕様（不具合に近い挙動）があり、8行目が固定枠に入っていたことが主な原因です。
+
+固定枠の解除とプルダウンの再設定を行い、スマホから選択できるように修正しました。
+
+夫婦立て替え管理表
+
+Google スプレッドシート のアイコン
+夫婦立て替え管理表
+ Google スプレッドシート 
+修正した内容とスマホでの選択手順
+スプレッドシートを再読み込みする
+
+スマホアプリでシートを開き、画面を下に引っ張って最新の状態に更新します。
+
+確認方法: 上部の青い集計エリア（1〜5行目）だけが固定され、入力欄（8行目）がスクロールできる状態になっていれば反映完了です。
+
+支払者（B8セル）を選択する
+
+B8 セル（「けいすけ」と書かれているセル）を 1回タップ して選択枠をつけます。
+
+続けて、セルの右端に表示される 「▼」マークをタップ（または B8 セルを ダブルタップ）します。
+
+確認方法: 画面下に「けいすけ」「あさみ」の選択リストがポップアップ表示され、タップで切り替えられれば正常です。
+
+※ もしスマホの画面サイズやアプリ版特有の操作感でプルダウン自体が押しづらい場合は、「けいすけ追加 ☑️」「あさみ追加 ☑️」のチェックボックス2つに分ける構成（支払者を選ぶ手間自体をなくし、チェックを1回タップするだけで振り分け＋追加される方式）にも変更できます。必要であればお知らせください。
+
+「けいすけ追加 ☑️」「あさみ追加 ☑️」のチェックボックス2つに分ける構成にして
+
+あと間違えた場合の修正もしやすいように
+
+支払者を間違えたなど
+
+支払者のプルダウンを廃止し、「けいすけ追加 ☑️」「あさみ追加 ☑️」の2つのチェックボックスと、間違えたときに1タップでやり直せる 「↩ 直前を戻す ☑️」 スイッチを備えた構成に更新しました。
+
+夫婦立て替え管理表
+
+
+新しい操作方法（スマホ画面）
+登録するとき（8行目）
+
+B8（品目・用途）と C8（金額）を入力します（必要に応じて D8 に備考）。
+
+立て替えた方のチェックボックス（E8：けいすけ追加 ／ F8：あさみ追加）を1回タップすると、下の履歴最上段（11行目）へ自動追加され、入力欄がクリアされます。
+
+間違えたとき（2通りの修正方法）
+
+直前の登録を間違えた場合：入力欄すぐ上の F6「↩ 直前を戻す」チェックボックス をタップすると、11行目に追加したばかりの履歴が削除され、その内容が再び A8:D8 の入力欄に戻ります。そのまま正しい方のチェックボックスをタップし直せます。
+
+過去の行を修正したい場合：履歴リスト（11行目以降）の該当セルを直接書き換えるか、支払者を間違えた場合は「けいすけ側（B・C列）」と「あさみ側（D・E列）」の間で品目と金額を移すだけで、上部の合計金額・差額が自動再計算されます。
+
+Apps Scriptの更新手順（PCから1回のみ）
+新しい2チェックボックスと「直前を戻す」機能を動かすため、スクリプトの入れ替えをお願いします。
+
+「使い方・自動追加スクリプト」タブを開き、B22 セルの新しいコードをコピーします。
+
+メニューの 「拡張機能」＞「Apps Script」 を開き、既存のコードをすべて消去して貼り付け、保存（Ctrl + S / Cmd + S）します。
+
+スマホアプリ側でシートを下に引っ張って再読み込みし、テスト入力で登録と「↩ 直前を戻す」が動作することを確認してください。
+
+構文エラー: SyntaxError: Invalid or unexpected token 行: 1 ファイル: コード.gs
+
+原因は、Googleスプレッドシートのセルを丸ごとコピーした際、スプレッドシートの仕様でコード全体の先頭と末尾に "（ダブルクォーテーション）が自動で付いてしまうためです。1行目が " で始まっているため、構文エラーになっています。
+
+スプレッドシートからではなく、下のコードブロック右上のコピーボタンからそのままコピーして貼り付けてください。
+
+修正手順
+今のエディタの中身をすべて消去する
+Apps Script エディタ上で Ctrl + A（Macは Cmd + A）を押して全選択し、Delete キーで空にします。
+確認ポイント: 1行目から最終行までコードが完全に消えていることを確認してください。
+
+以下のコードをコピーして貼り付ける
+下の枠の右上にあるコピーアイコンをクリックし、空になったエディタに貼り付けます。
+
+JavaScript
+function onEdit(e) {
+  if (!e || !e.range) return;
+
+  const sheet = e.range.getSheet();
+  if (sheet.getName() !== '立て替え管理') return;
+
+  const row = e.range.getRow();
+  const col = e.range.getColumn();
+  const val = e.value;
+
+  // F6（6行目6列目）：直前を戻す
+  if (row === 6 && col === 6 && val === 'TRUE') {
+    undoLastEntry(sheet);
+    return;
+  }
+
+  // E8（8行目5列目）：けいすけ追加 / F8（8行目6列目）：あさみ追加
+  if (row === 8 && (col === 5 || col === 6) && val === 'TRUE') {
+    const payer = (col === 5) ? 'けいすけ' : 'あさみ';
+    addExpenseEntry(sheet, payer, e.range);
+  }
+}
+
+function addExpenseEntry(sheet, payer, checkboxRange) {
+  const dateVal = sheet.getRange('A8').getValue();
+  const itemVal = sheet.getRange('B8').getValue();
+  const amountVal = sheet.getRange('C8').getValue();
+  const noteVal = sheet.getRange('D8').getValue();
+
+  // 入力チェック
+  if (!itemVal || amountVal === '' || amountVal === null || isNaN(Number(amountVal))) {
+    checkboxRange.setValue(false);
+    SpreadsheetApp.getActiveSpreadsheet().toast('品目と金額（半角数字）を入力してからチェックしてください。', '入力エラー', 5);
+    return;
+  }
+
+  // 日本時間で日付を確定
+  const todayStr = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd');
+  const entryDate = (dateVal instanceof Date && !isNaN(dateVal))
+    ? Utilities.formatDate(dateVal, 'Asia/Tokyo', 'yyyy/MM/dd')
+    : todayStr;
+
+  // 履歴リスト最上段（11行目）に新しい行を挿入
+  sheet.insertRowsBefore(11, 1);
+
+  const amountNum = Number(amountVal);
+  let rowValues;
+  if (payer === 'けいすけ') {
+    rowValues = [[entryDate, itemVal, amountNum, '', '', noteVal]];
+  } else {
+    rowValues = [[entryDate, '', '', itemVal, amountNum, noteVal]];
+  }
+
+  const targetRange = sheet.getRange('A11:F11');
+  targetRange.setValues(rowValues);
+  targetRange.setBackground('#ffffff');
+  sheet.getRange('A11').setNumberFormat('yyyy/mm/dd');
+  sheet.getRange('C11').setNumberFormat('¥#,##0');
+  sheet.getRange('E11').setNumberFormat('¥#,##0');
+
+  // 合計数式を維持
+  sheet.getRange('B3').setFormula('=SUM(C10:C1000)');
+  sheet.getRange('C3').setFormula('=SUM(E10:E1000)');
+
+  // 入力欄をリセット
+  sheet.getRange('A8').setFormula('=TODAY()');
+  sheet.getRange('B8:D8').clearContent();
+  checkboxRange.setValue(false);
+
+  SpreadsheetApp.getActiveSpreadsheet().toast(payer + 'の立て替え（' + itemVal + '）を追加しました。', '登録完了', 3);
+}
+
+function undoLastEntry(sheet) {
+  const undoCheckbox = sheet.getRange('F6');
+  const lastRowValues = sheet.getRange('A11:F11').getValues()[0];
+  const [dateVal, kItem, kAmount, aItem, aAmount, noteVal] = lastRowValues;
+
+  // 11行目が空行の場合は何もしない
+  if (!kItem && !kAmount && !aItem && !aAmount) {
+    undoCheckbox.setValue(false);
+    SpreadsheetApp.getActiveSpreadsheet().toast('戻せる履歴データがありません。', '確認', 3);
+    return;
+  }
+
+  const itemVal = kItem || aItem;
+  const amountVal = kAmount || aAmount;
+
+  // 入力欄（A8:D8）に内容を復元
+  if (dateVal) {
+    sheet.getRange('A8').setValue(dateVal);
+  }
+  sheet.getRange('B8').setValue(itemVal);
+  sheet.getRange('C8').setValue(amountVal);
+  sheet.getRange('D8').setValue(noteVal);
+
+  // 11行目を削除
+  sheet.deleteRow(11);
+
+  // 合計数式を維持
+  sheet.getRange('B3').setFormula('=SUM(C10:C1000)');
+  sheet.getRange('C3').setFormula('=SUM(E10:E1000)');
+
+  undoCheckbox.setValue(false);
+  SpreadsheetApp.getActiveSpreadsheet().toast('直前の登録（' + itemVal + '）を入力欄に戻しました。', '取消完了', 4);
+}
+確認ポイント: 1行目が function onEdit(e) { から始まっており、先頭に " が付いていないことを確認してください。
+
+保存する
+上部の保存アイコン（フロッピーディスクのマーク）をクリックするか、Ctrl + S（Macは Cmd + S）を押します。
+確認ポイント: 画面下に赤い構文エラー帯が出ず、保存アイコンがグレーになれば正常に保存完了です。
+
+スマホの左上のチェックはどういう意味？
+
+スマホ画面の左上にある青い丸のチェックマーク（✓）は、Googleスプレッドシートアプリ自体の「編集モードの終了（確定）」ボタンです。   
+6716.jpg
+
+役割：タップすると文字入力や書式変更などの編集モードが終了し、誤タップを防ぐ「閲覧モード」に戻ります（データの保存自体は自動で行われているため、このボタンを押さなくても入力内容は保存されます）。
+
+シート内のチェックボックスとの違い：今回作成した「けいすけ追加」「あさみ追加」の自動登録は、表の中（8行目）にある四角いチェックボックス（□）をタップしたときに動きます。左上の青い ✓ を押してもリストへの追加は実行されません。   
+6716.jpg
+
+（※ちなみに、スクリーンショットを見ると5行目に古い案内行が1行残って全体の行番号が1行下にずれている状態になっているため、もし「けいすけ追加」のチェックを入れてもうまく追加されない場合はお知らせください。）   
+6716.jpg
+
+チェックじゃなくてボタンのほうがいいかも
+
+Googleスプレッドシートのアプリ版（スマホ）では、シート上に配置する「図形描画のボタン」が仕様上タップできない（PCブラウザ専用で、スマホアプリだと反応しない）ため、スプレッドシート単体で動かす場合はチェックボックスを使うのが一般的です。
+
+ただ、スマホから本当の「ボタン」でサクッと入力したい場合は、今のスプレッドシートをデータの保存先として使いつつ、以下の方法にすると快適になります。
+
+スマホで「ボタン入力」を実現する2つの方法
+Apps Script のウェブアプリ機能で「スマホ専用入力画面」を作る（一番おすすめ）
+
+今の 夫婦立て替え管理表 の Apps Script に画面用のコードを少し足して公開すると、スマホのブラウザで開ける専用の入力ページが作れます。
+
+画面上に大きな 「けいすけ追加」「あさみ追加」ボタン と現在の差額が表示され、スマホのホーム画面にアイコンを追加すれば普通の家計簿アプリのように1タップで登録できます（裏側で今のスプレッドシートに自動追記・集計されます）。
+
+Googleフォームを連携する
+
+「支払者（けいすけ／あさみ）」「品目」「金額」だけのシンプルなGoogleフォームを作り、回答先を今のスプレッドシートに繋ぐ方法です。スマホからは大きな「送信」ボタンで入力できます（ただし、その場で差額を見たり直前を取り消したりする操作はスプレッドシート側を開く必要があります）。
+
+なお、先ほどのスクリーンショットを見ると、5行目に古い案内行が1行残っていて行番号が1行下にずれていました。
+
+今のスプレッドシートはそのまま活かして、①の「スマホのホーム画面から開けるボタン式入力画面（Webアプリ）」のコードを作成しましょうか？それともまずは現在のシートの行ズレを直してチェックボックスで試してみますか？
+
+webアプリにしたほうが使いやすい？
+
+その場合、簡単にwebアプリを作れて、家族で共有できる方法
+
+スプレッドシートにこだわらず
+
+はい、スマホで「ボタン1タップ登録」や「支払者間違いのワンタップ修正」を快適に行うなら、スプレッドシートよりもWebアプリにする方が圧倒的に使いやすいです。
+
+スプレッドシートはPCでの表計算・一括管理に強い反面、スマホアプリでは「セル選択 → キーボード切替 → ボタン代わりのチェック操作」という手順が必要になり、画面の拡大縮小や誤タップも起きやすくなります。Webアプリであれば、開いた瞬間に大きな登録ボタンとテンキー入力欄、最新の差額だけが表示され、アプリのインストール不要で夫婦それぞれのスマホのホーム画面にアイコンを置いて使えます。
+
+簡単にWebアプリを作って夫婦で共有する3つの方法
+維持費ゼロ・夫婦2人のスマホ間でリアルタイム同期することを前提とした、現実的な3つの作り方です。
+
+作り方	特徴・仕組み	メリット	デメリット・注意点
+1. 単一HTML ＋ Supabase ＋ Netlify（または GitHub Pages）	画面を1つの index.html で作り、無料ホスティングで公開。データは Supabase（DB）に保存して夫婦で同期。	
+・表示やボタン反応が爆速
+
+
+・各履歴に「けいすけ⇔あさみ切替ボタン」など理想のUIを自由に作れる
+
+
+・完全無料で容量上限の心配がない
+
+・初期構築にコード配置とDBテーブル作成（15〜30分ほど）が必要
+2. Glide（ノーコードツール）	画面パーツをマウス操作で並べてWebアプリ化し、発行されたURLを夫婦で共有。	
+・コードを一切書かずに最短10分で完成
+
+
+・メール認証によるアクセス制限が標準装備
+
+・無料プランはデータ行数や編集回数に上限がある
+
+
+・細かなカスタムボタンは作りにくい
+
+3. Google Apps Script（GAS）のWebアプリ公開	HTML/JSで作った画面をGASのWebアプリ機能で公開（サーバー契約不要）。	
+・外部サービス登録不要でURLをLINEで送るだけで即共有できる
+
+
+・Googleアカウント認証で閲覧制限可能
+
+・アプリを開いた瞬間に1〜2秒の読み込み待ちが発生する
+※ 家族以外に見られないようにする共有方法としては、推測されにくいURL＋アプリ内の簡易パスコード（合言葉）認証にするか、夫婦それぞれのGoogleアカウント／メールアドレスでのログイン制限をかけるのが手軽で安全です。
+
+Webアプリ化する場合のおすすめ機能構成
+今回の「立替2」からの引き継ぎ（繰越差額 ¥46,017）と、これまでのやり取りで挙がった使い勝手を反映すると、以下の画面構成が最もストレスなく使えます。
+
+上部サマリー（常時固定）
+
+繰越差額（¥46,017）＋新規登録分を合算した「現在の総合差額（けいすけ − あさみ）」と「精算目安（半額）」を常に表示。
+
+爆速入力フォーム
+
+よく使う項目チップ：「スーパー」「西松屋」「薬局」「ガソリン」「外食」などをワンタップで入力欄に自動セット（手入力も可）。
+
+金額欄：スマホでタップした瞬間に数字テンキーが自動で開く設定（inputmode="numeric"）。
+
+2つの大きな登録ボタン：「けいすけが立替」（青）／ 「あさみが立替」（ピンク）をタップするだけで即保存。
+
+履歴リストの柔軟な修正機能
+
+直前の1件だけでなく、過去のどの行でも「入替（けいすけ⇔あさみ）」ボタン1タップで支払者を変更でき、金額・品目の編集や削除もその場で完結。
+
+すぐに動かせるように、「単一HTML（index.html）＋ Supabase（テーブル作成SQL）」のフルコード（または別の方式）をこのまま作成しましょうか？
+
+GitHub Pages
+
+で作成したいです。
+
+現状の建て替えはこれです。この金額を引き継ぐ
+
+操作はシンプルにしたい
+
+添付の最新ファイル（立替2_2）の金額を引き継ぎ、GitHub Pages（index.html 1ファイル）＋ Supabase（無料DB）で夫婦のスマホからリアルタイム同期できるシンプル操作のWebアプリ構成です。
+
+引き継ぐ初期金額（立替2_2 確定分）
+けいすけ合計：1,291,920円
+
+あさみ合計：1,284,830円
+
+前回繰越（old）：19,927円
+
+引き継ぎ差額（けいすけ − あさみ）：27,017円（折半精算目安：13,509円／あさみ → けいすけ）
+
+1. Supabase でデータベースを作る（初回のみ・約3分）
+GitHub Pages は静的サイトのため、夫婦それぞれのスマホでデータを共有・保存する場所として Supabase（無料枠）を使います。
+
+Supabase にログインし、新しいプロジェクトを作成します（すでにアカウントがある場合は新規プロジェクト追加、または既存プロジェクトでも可）。
+
+左メニューの 「SQL Editor」 を開き、以下を貼り付けて 「Run」 を押します。
+
+SQL
+-- 立て替え履歴テーブル作成
+create table if not exists couple_expenses (
+  id bigint generated by default as identity primary key,
+  expense_date date not null default current_date,
+  payer text not null check (payer in ('けいすけ', 'あさみ')),
+  item text not null,
+  amount integer not null check (amount > 0),
+  created_at timestamptz not null default now()
+);
+
+-- RLS（アクセス制御）を有効化し、APIキー経由での読み書きを許可
+alter table couple_expenses enable row level security;
+
+create policy "Allow anon all on couple_expenses"
+  on couple_expenses
+  for all
+  to anon
+  using (true)
+  with check (true);
+左メニューの 「Project Settings（歯車アイコン）」＞「API」 を開き、以下の2つをメモします。
+
+Project URL（[https://xxxx.supabase.co](https://xxxx.supabase.co)）
+
+Project API keys の anon public（長い文字列）
+
+2. index.html を作成して GitHub Pages に公開する
+以下のコードをまるごとコピーして index.html という名前で保存し、コード先頭付近にある SUPABASE_URL と SUPABASE_ANON_KEY と FAMILY_PASSCODE（夫婦用の合言葉）を書き換えて GitHub リポジトリにアップロードします。
+
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>夫婦 立て替え管理</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --keisuke: #0284c7;
+      --keisuke-bg: #e0f2fe;
+      --asami: #e11d48;
+      --asami-bg: #ffe4e6;
+      --primary: #0f766e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    /* 上部サマリー（固定） */
+    .summary-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #0f766e, #0369a1);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+      margin-bottom: 14px;
+    }
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .summary-label { font-size: 12px; opacity: 0.9; }
+    .diff-amount { font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+    .settle-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .settle-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .details-toggle {
+      font-size: 11px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .breakdown {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      background: rgba(0,0,0,0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.6;
+    }
+    .breakdown.open { display: block; }
+
+    /* カード共通 */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    /* よく使う項目チップ */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:active { background: #e2e8f0; }
+
+    /* 入力フォーム */
+    .input-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input[type="text"], input[type="number"], input[type="date"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px; /* iOS自動ズーム防止 */
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .date-row {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-row label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .date-row input[type="date"] {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+
+    /* 2つの大きな登録ボタン */
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-payer {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .btn-payer:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-keisuke { background: var(--keisuke); }
+    .btn-asami { background: var(--asami); }
+
+    /* 履歴リスト */
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .history-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .item-left { flex: 1; min-width: 0; }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge-keisuke { background: var(--keisuke-bg); color: var(--keisuke); }
+    .badge-asami { background: var(--asami-bg); color: var(--asami); }
+    .item-date { font-size: 11px; color: var(--muted); }
+    .item-name {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .item-amount {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .item-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-mini:active { background: #e2e8f0; }
+    .btn-del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    /* 合言葉ロック画面 */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .btn-unlock {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 家族用パスコード画面（1回入力すればスマホに記憶されます） -->
+  <div id="lockScreen" class="lock-overlay" style="display:none;">
+    <div class="lock-card">
+      <h2 style="margin:0 0 8px; font-size:18px;">夫婦 立て替え管理</h2>
+      <p style="margin:0 0 16px; font-size:13px; color:#64748b;">家族用の合言葉を入力してください</p>
+      <input type="password" id="passInput" placeholder="合言葉" />
+      <button class="btn-unlock" onclick="checkPasscode()">開く</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 上部固定サマリー -->
+    <div class="summary-sticky">
+      <div class="summary-top">
+        <div>
+          <div class="summary-label">現在の差額（けいすけ − あさみ）</div>
+          <div class="diff-amount" id="totalDiffDisplay">¥27,017</div>
+        </div>
+        <button class="details-toggle" onclick="toggleBreakdown()">内訳を見る</button>
+      </div>
+      <div class="settle-box">
+        <span>折半の精算目安</span>
+        <span class="settle-badge" id="settleDisplay">あさみ → けいすけ ¥13,509</span>
+      </div>
+      <div class="breakdown" id="breakdownBox">
+        <div>・立替2 繰越差額：<strong>¥27,017</strong></div>
+        <div style="font-size:11px; opacity:0.85;">（けいすけ 1,291,920円 − あさみ 1,284,830円 ＋ 前回old 19,927円）</div>
+        <div>・新規 けいすけ合計：<strong id="newKeisukeSum">¥0</strong></div>
+        <div>・新規 あさみ合計：<strong id="newAsamiSum">¥0</strong></div>
+      </div>
+    </div>
+
+    <!-- クイック入力フォーム -->
+    <div class="card">
+      <div class="card-title">新規立て替えを追加</div>
+      <div class="chips">
+        <button type="button" class="chip" onclick="setItem('スーパー')">スーパー</button>
+        <button type="button" class="chip" onclick="setItem('西松屋')">西松屋</button>
+        <button type="button" class="chip" onclick="setItem('薬局')">薬局</button>
+        <button type="button" class="chip" onclick="setItem('ガソリン')">ガソリン</button>
+        <button type="button" class="chip" onclick="setItem('100均')">100均</button>
+        <button type="button" class="chip" onclick="setItem('外食')">外食</button>
+      </div>
+      <div class="input-row">
+        <input type="text" id="itemInput" placeholder="品目（例：スーパー）" />
+        <input type="number" id="amountInput" inputmode="numeric" placeholder="金額（円）" />
+      </div>
+      <div class="date-row">
+        <label for="dateInput">日付</label>
+        <input type="date" id="dateInput" />
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-payer btn-keisuke" onclick="addExpense('けいすけ')">けいすけが立替</button>
+        <button type="button" class="btn-payer btn-asami" onclick="addExpense('あさみ')">あさみが立替</button>
+      </div>
+    </div>
+
+    <!-- 履歴リスト -->
+    <div class="card">
+      <div class="history-header">
+        <span class="card-title" style="margin:0;">立て替え履歴（新しい順）</span>
+        <button class="btn-mini" onclick="loadExpenses()">🔄 更新</button>
+      </div>
+      <div id="historyList">
+        <div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">読み込み中...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ==========================================
+    // 1. ここにご自身のSupabase情報を入力してください
+    // ==========================================
+    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+    // 家族用の合言葉（空文字 '' にするとロック画面なしになります）
+    const FAMILY_PASSCODE = 'kanato';
+
+    // 立替2_2 からの引き継ぎ繰越差額（けいすけ - あさみ）
+    const INITIAL_CARRYOVER = 27017;
+    // ==========================================
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // 今日の日付（日本時間）をセット
+    function setTodayDate() {
+      const now = new Date();
+      const jst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+      document.getElementById('dateInput').value = jst.toISOString().split('T')[0];
+    }
+
+    // パスコード確認
+    function initAuth() {
+      if (!FAMILY_PASSCODE) {
+        loadExpenses();
+        return;
+      }
+      if (localStorage.getItem('couple_tatekae_unlocked') === FAMILY_PASSCODE) {
+        loadExpenses();
+      } else {
+        document.getElementById('lockScreen').style.display = 'flex';
+      }
+    }
+
+    function checkPasscode() {
+      const val = document.getElementById('passInput').value;
+      if (val === FAMILY_PASSCODE) {
+        localStorage.setItem('couple_tatekae_unlocked', FAMILY_PASSCODE);
+        document.getElementById('lockScreen').style.display = 'none';
+        loadExpenses();
+      } else {
+        alert('合言葉が違います');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function toggleBreakdown() {
+      document.getElementById('breakdownBox').classList.toggle('open');
+    }
+
+    function setItem(name) {
+      document.getElementById('itemInput').value = name;
+      document.getElementById('amountInput').focus();
+    }
+
+    function formatYen(num) {
+      return '¥' + Math.round(num).toLocaleString('ja-JP');
+    }
+
+    // 一覧読み込みと差額計算
+    async function loadExpenses() {
+      const listEl = document.getElementById('historyList');
+      if (SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+        listEl.innerHTML = '<div style="color:#dc2626; font-size:13px; padding:12px;">※ index.html 内の SUPABASE_URL と SUPABASE_ANON_KEY を設定してください。</div>';
+        return;
+      }
+
+      const { data, error } = await db
+        .from('couple_expenses')
+        .select('*')
+        .order('expense_date', { ascending: false })
+        .order('id', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = `<div style="color:#dc2626; font-size:13px;">読み込みエラー: ${error.message}</div>`;
+        return;
+      }
+
+      let kSum = 0;
+      let aSum = 0;
+
+      if (!data || data.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">新規の立て替えはまだありません</div>';
+      } else {
+        listEl.innerHTML = data.map(row => {
+          if (row.payer === 'けいすけ') kSum += row.amount;
+          else aSum += row.amount;
+
+          const isKeisuke = row.payer === 'けいすけ';
+          const nextPayer = isKeisuke ? 'あさみ' : 'けいすけ';
+          return `
+            <div class="history-item">
+              <div class="item-left">
+                <div class="item-meta">
+                  <span class="badge ${isKeisuke ? 'badge-keisuke' : 'badge-asami'}">${row.payer}</span>
+                  <span class="item-date">${row.expense_date.replace(/-/g, '/')}</span>
+                </div>
+                <div class="item-name">${escapeHtml(row.item)}</div>
+              </div>
+              <div class="item-right">
+                <div class="item-amount">${formatYen(row.amount)}</div>
+                <div class="item-actions">
+                  <button class="btn-mini" onclick="swapPayer(${row.id}, '${nextPayer}')">⇄ ${nextPayer}へ</button>
+                  <button class="btn-mini" onclick="editItem(${row.id}, '${escapeHtml(row.item)}', ${row.amount})">編集</button>
+                  <button class="btn-mini btn-del" onclick="deleteExpense(${row.id}, '${escapeHtml(row.item)}')">削除</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // サマリー更新
+      const totalDiff = INITIAL_CARRYOVER + kSum - aSum;
+      const half = Math.round(Math.abs(totalDiff) / 2);
+
+      document.getElementById('newKeisukeSum').textContent = formatYen(kSum);
+      document.getElementById('newAsamiSum').textContent = formatYen(aSum);
+      document.getElementById('totalDiffDisplay').textContent = (totalDiff < 0 ? '-' : '') + formatYen(Math.abs(totalDiff));
+
+      const settleEl = document.getElementById('settleDisplay');
+      if (totalDiff > 0) {
+        settleEl.textContent = `あさみ → けいすけ ${formatYen(half)}`;
+      } else if (totalDiff < 0) {
+        settleEl.textContent = `けいすけ → あさみ ${formatYen(half)}`;
+      } else {
+        settleEl.textContent = '差額なし（¥0）';
+      }
+    }
+
+    // 新規登録
+    async function addExpense(payer) {
+      const item = document.getElementById('itemInput').value.trim();
+      const amount = Number(document.getElementById('amountInput').value);
+      const expense_date = document.getElementById('dateInput').value;
+
+      if (!item) {
+        alert('品目を入力してください');
+        return;
+      }
+      if (!amount || amount <= 0) {
+        alert('金額を正しく入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .insert([{ expense_date, payer, item, amount }]);
+
+      if (error) {
+        alert('登録エラー: ' + error.message);
+        return;
+      }
+
+      document.getElementById('itemInput').value = '';
+      document.getElementById('amountInput').value = '';
+      showToast(`${payer}の立替（${item} ${formatYen(amount)}）を追加しました`);
+      loadExpenses();
+    }
+
+    // 支払者をワンタップで入れ替え
+    async function swapPayer(id, nextPayer) {
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ payer: nextPayer })
+        .eq('id', id);
+
+      if (error) {
+        alert('更新エラー: ' + error.message);
+        return;
+      }
+      showToast(`支払者を「${nextPayer}」に変更しました`);
+      loadExpenses();
+    }
+
+    // 品目・金額の修正
+    async function editItem(id, currentItem, currentAmount) {
+      const newItem = prompt('品目を修正:', currentItem);
+      if (newItem === null || newItem.trim() === '') return;
+      const newAmountStr = prompt('金額（半角数字）を修正:', currentAmount);
+      if (newAmountStr === null) return;
+      const newAmount = Number(newAmountStr);
+      if (!newAmount || newAmount <= 0) {
+        alert('金額は1以上の半角数字で入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ item: newItem.trim(), amount: newAmount })
+        .eq('id', id);
+
+      if (error) {
+        alert('修正エラー: ' + error.message);
+        return;
+      }
+      showToast('内容を修正しました');
+      loadExpenses();
+    }
+
+    // 削除
+    async function deleteExpense(id, item) {
+      if (!confirm(`「${item}」を削除しますか？`)) return;
+      const { error } = await db
+        .from('couple_expenses')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('削除エラー: ' + error.message);
+        return;
+      }
+      showToast('削除しました');
+      loadExpenses();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    setTodayDate();
+    initAuth();
+  </script>
+</body>
+</html>
+3. GitHub Pages 公開と夫婦での共有手順
+GitHub で新しいリポジトリ（例：tatekae-app）を作成し、上記の index.html をアップロードします。
+
+リポジトリの 「Settings」＞「Pages」 を開き、Branch を main（フォルダは / (root)）にして 「Save」 を押します。
+
+1〜2分ほどで公開URL（[https://ユーザー名.github.io/tatekae-app/](https://ユーザー名.github.io/tatekae-app/)）が発行されます。
+
+発行されたURLを夫婦それぞれのスマホで開き、「ホーム画面に追加」（AndroidのChromeは右上メニュー ＞「ホーム画面に追加」、iPhoneのSafariは共有ボタン ＞「ホーム画面に追加」）をしておけば、普通のアプリと同じ感覚で使えます。
+
+このWebアプリの操作ポイント
+登録：品目（または上のよく使うチップ）と金額を入れて 「けいすけが立替」 か 「あさみが立替」 をタップするだけ。
+
+支払者を間違えたとき：各履歴の右下にある ⇄ あさみへ（または ⇄ けいすけへ） を1タップするだけで即座に入れ替わり、差額も自動再計算されます。
+
+金額・品目を間違えたとき：同じ行の 編集 ボタンからその場で直せます。
+
+パスワードや合言葉はなしで
+
+SUPABASE_URL と SUPABASE_ANON_KEYは別ファイルにして設定したい
+
+パスワードや合言葉のロック画面を削除し、接続設定を config.js に分離した2ファイル構成に修正しました。
+
+同じフォルダ内に config.js と index.html の2つを置いて GitHub Pages に公開すれば動作します。
+
+1. 設定ファイル：config.js
+このファイルだけにご自身の Supabase 情報を記入します。
+
+JavaScript
+// Supabase 接続設定
+const APP_CONFIG = {
+  SUPABASE_URL: 'https://YOUR_PROJECT_ID.supabase.co',
+  SUPABASE_ANON_KEY: 'YOUR_SUPABASE_ANON_KEY',
+  // 立替2_2 からの引き継ぎ繰越差額（けいすけ - あさみ）
+  INITIAL_CARRYOVER: 27017
+};
+(※ GitHubの公開リポジトリに置く場合、Supabase の anon キーはフロントエンド公開前提のキーですが、リポジトリ名自体を推測されにくいものにしておくと安心です。)
+
+2. アプリ本体：index.html
+合言葉ロックをなくし、開いた瞬間にすぐ入力・確認できるシンプルな構成です（config.js を自動で読み込みます）。
+
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>夫婦 立て替え管理</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --keisuke: #0284c7;
+      --keisuke-bg: #e0f2fe;
+      --asami: #e11d48;
+      --asami-bg: #ffe4e6;
+      --primary: #0f766e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    /* 上部サマリー（固定） */
+    .summary-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #0f766e, #0369a1);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+      margin-bottom: 14px;
+    }
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .summary-label { font-size: 12px; opacity: 0.9; }
+    .diff-amount { font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+    .settle-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .settle-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .details-toggle {
+      font-size: 11px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .breakdown {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      background: rgba(0,0,0,0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.6;
+    }
+    .breakdown.open { display: block; }
+
+    /* カード共通 */
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    /* よく使う項目チップ */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:active { background: #e2e8f0; }
+
+    /* 入力フォーム */
+    .input-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input[type="text"], input[type="number"], input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px; /* iOS自動ズーム防止 */
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .date-row {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-row label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .date-row input[type="date"] {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+
+    /* 2つの大きな登録ボタン */
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-payer {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .btn-payer:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-keisuke { background: var(--keisuke); }
+    .btn-asami { background: var(--asami); }
+
+    /* 履歴リスト */
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .history-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .item-left { flex: 1; min-width: 0; }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge-keisuke { background: var(--keisuke-bg); color: var(--keisuke); }
+    .badge-asami { background: var(--asami-bg); color: var(--asami); }
+    .item-date { font-size: 11px; color: var(--muted); }
+    .item-name {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .item-amount {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .item-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-mini:active { background: #e2e8f0; }
+    .btn-del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 上部固定サマリー -->
+    <div class="summary-sticky">
+      <div class="summary-top">
+        <div>
+          <div class="summary-label">現在の差額（けいすけ − あさみ）</div>
+          <div class="diff-amount" id="totalDiffDisplay">¥27,017</div>
+        </div>
+        <button class="details-toggle" onclick="toggleBreakdown()">内訳を見る</button>
+      </div>
+      <div class="settle-box">
+        <span>折半の精算目安</span>
+        <span class="settle-badge" id="settleDisplay">あさみ → けいすけ ¥13,509</span>
+      </div>
+      <div class="breakdown" id="breakdownBox">
+        <div>・立替2 繰越差額：<strong>¥27,017</strong></div>
+        <div style="font-size:11px; opacity:0.85;">（けいすけ 1,291,920円 − あさみ 1,284,830円 ＋ 前回old 19,927円）</div>
+        <div>・新規 けいすけ合計：<strong id="newKeisukeSum">¥0</strong></div>
+        <div>・新規 あさみ合計：<strong id="newAsamiSum">¥0</strong></div>
+      </div>
+    </div>
+
+    <!-- クイック入力フォーム -->
+    <div class="card">
+      <div class="card-title">新規立て替えを追加</div>
+      <div class="chips">
+        <button type="button" class="chip" onclick="setItem('スーパー')">スーパー</button>
+        <button type="button" class="chip" onclick="setItem('西松屋')">西松屋</button>
+        <button type="button" class="chip" onclick="setItem('薬局')">薬局</button>
+        <button type="button" class="chip" onclick="setItem('ガソリン')">ガソリン</button>
+        <button type="button" class="chip" onclick="setItem('100均')">100均</button>
+        <button type="button" class="chip" onclick="setItem('外食')">外食</button>
+      </div>
+      <div class="input-row">
+        <input type="text" id="itemInput" placeholder="品目（例：スーパー）" />
+        <input type="number" id="amountInput" inputmode="numeric" placeholder="金額（円）" />
+      </div>
+      <div class="date-row">
+        <label for="dateInput">日付</label>
+        <input type="date" id="dateInput" />
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-payer btn-keisuke" onclick="addExpense('けいすけ')">けいすけが立替</button>
+        <button type="button" class="btn-payer btn-asami" onclick="addExpense('あさみ')">あさみが立替</button>
+      </div>
+    </div>
+
+    <!-- 履歴リスト -->
+    <div class="card">
+      <div class="history-header">
+        <span class="card-title" style="margin:0;">立て替え履歴（新しい順）</span>
+        <button class="btn-mini" onclick="loadExpenses()">🔄 更新</button>
+      </div>
+      <div id="historyList">
+        <div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">読み込み中...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const config = window.APP_CONFIG || {};
+    const SUPABASE_URL = config.SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY || '';
+    const INITIAL_CARRYOVER = Number(config.INITIAL_CARRYOVER ?? 27017);
+
+    let db = null;
+    if (SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    // 今日の日付（日本時間）をセット
+    function setTodayDate() {
+      const now = new Date();
+      const jst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+      document.getElementById('dateInput').value = jst.toISOString().split('T')[0];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function toggleBreakdown() {
+      document.getElementById('breakdownBox').classList.toggle('open');
+    }
+
+    function setItem(name) {
+      document.getElementById('itemInput').value = name;
+      document.getElementById('amountInput').focus();
+    }
+
+    function formatYen(num) {
+      return '¥' + Math.round(num).toLocaleString('ja-JP');
+    }
+
+    // 一覧読み込みと差額計算
+    async function loadExpenses() {
+      const listEl = document.getElementById('historyList');
+      if (!db) {
+        listEl.innerHTML = '<div style="color:#dc2626; font-size:13px; padding:12px;">※ config.js 内の SUPABASE_URL と SUPABASE_ANON_KEY を設定してください。</div>';
+        return;
+      }
+
+      const { data, error } = await db
+        .from('couple_expenses')
+        .select('*')
+        .order('expense_date', { ascending: false })
+        .order('id', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = `<div style="color:#dc2626; font-size:13px;">読み込みエラー: ${error.message}</div>`;
+        return;
+      }
+
+      let kSum = 0;
+      let aSum = 0;
+
+      if (!data || data.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">新規の立て替えはまだありません</div>';
+      } else {
+        listEl.innerHTML = data.map(row => {
+          if (row.payer === 'けいすけ') kSum += row.amount;
+          else aSum += row.amount;
+
+          const isKeisuke = row.payer === 'けいすけ';
+          const nextPayer = isKeisuke ? 'あさみ' : 'けいすけ';
+          return `
+            <div class="history-item">
+              <div class="item-left">
+                <div class="item-meta">
+                  <span class="badge ${isKeisuke ? 'badge-keisuke' : 'badge-asami'}">${row.payer}</span>
+                  <span class="item-date">${row.expense_date.replace(/-/g, '/')}</span>
+                </div>
+                <div class="item-name">${escapeHtml(row.item)}</div>
+              </div>
+              <div class="item-right">
+                <div class="item-amount">${formatYen(row.amount)}</div>
+                <div class="item-actions">
+                  <button class="btn-mini" onclick="swapPayer(${row.id}, '${nextPayer}')">⇄ ${nextPayer}へ</button>
+                  <button class="btn-mini" onclick="editItem(${row.id}, '${escapeHtml(row.item)}', ${row.amount})">編集</button>
+                  <button class="btn-mini btn-del" onclick="deleteExpense(${row.id}, '${escapeHtml(row.item)}')">削除</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // サマリー更新
+      const totalDiff = INITIAL_CARRYOVER + kSum - aSum;
+      const half = Math.round(Math.abs(totalDiff) / 2);
+
+      document.getElementById('newKeisukeSum').textContent = formatYen(kSum);
+      document.getElementById('newAsamiSum').textContent = formatYen(aSum);
+      document.getElementById('totalDiffDisplay').textContent = (totalDiff < 0 ? '-' : '') + formatYen(Math.abs(totalDiff));
+
+      const settleEl = document.getElementById('settleDisplay');
+      if (totalDiff > 0) {
+        settleEl.textContent = `あさみ → けいすけ ${formatYen(half)}`;
+      } else if (totalDiff < 0) {
+        settleEl.textContent = `けいすけ → あさみ ${formatYen(half)}`;
+      } else {
+        settleEl.textContent = '差額なし（¥0）';
+      }
+    }
+
+    // 新規登録
+    async function addExpense(payer) {
+      if (!db) {
+        alert('config.js の設定を確認してください');
+        return;
+      }
+      const item = document.getElementById('itemInput').value.trim();
+      const amount = Number(document.getElementById('amountInput').value);
+      const expense_date = document.getElementById('dateInput').value;
+
+      if (!item) {
+        alert('品目を入力してください');
+        return;
+      }
+      if (!amount || amount <= 0) {
+        alert('金額を正しく入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .insert([{ expense_date, payer, item, amount }]);
+
+      if (error) {
+        alert('登録エラー: ' + error.message);
+        return;
+      }
+
+      document.getElementById('itemInput').value = '';
+      document.getElementById('amountInput').value = '';
+      showToast(`${payer}の立替（${item} ${formatYen(amount)}）を追加しました`);
+      loadExpenses();
+    }
+
+    // 支払者をワンタップで入れ替え
+    async function swapPayer(id, nextPayer) {
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ payer: nextPayer })
+        .eq('id', id);
+
+      if (error) {
+        alert('更新エラー: ' + error.message);
+        return;
+      }
+      showToast(`支払者を「${nextPayer}」に変更しました`);
+      loadExpenses();
+    }
+
+    // 品目・金額の修正
+    async function editItem(id, currentItem, currentAmount) {
+      const newItem = prompt('品目を修正:', currentItem);
+      if (newItem === null || newItem.trim() === '') return;
+      const newAmountStr = prompt('金額（半角数字）を修正:', currentAmount);
+      if (newAmountStr === null) return;
+      const newAmount = Number(newAmountStr);
+      if (!newAmount || newAmount <= 0) {
+        alert('金額は1以上の半角数字で入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ item: newItem.trim(), amount: newAmount })
+        .eq('id', id);
+
+      if (error) {
+        alert('修正エラー: ' + error.message);
+        return;
+      }
+      showToast('内容を修正しました');
+      loadExpenses();
+    }
+
+    // 削除
+    async function deleteExpense(id, item) {
+      if (!confirm(`「${item}」を削除しますか？`)) return;
+      const { error } = await db
+        .from('couple_expenses')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('削除エラー: ' + error.message);
+        return;
+      }
+      showToast('削除しました');
+      loadExpenses();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    setTodayDate();
+    loadExpenses();
+  </script>
+</body>
+</html>
+フォルダ構成
+Plaintext
+リポジトリのルート/
+├── index.html
+└── config.js
+※ 注意点として、GitHub Pages は静的サイトのため、.gitignore に config.js を入れてしまうと GitHub Pages 上で config.js が配信されなくなります。config.js もリポジトリにそのままアップロードして公開してください。
+
+KEYはどれ？
+
+真ん中あたりにある 「Publishable key」 の枠内、default の行に表示されている sb_publishable_830jZiUgBGTaeuZQmJgDIQ_EB6xp... です。   
+image_8697c8.png
+
+右横のコピーアイコン（四角が2つ重なったマーク）をクリックしてコピーし、config.js の SUPABASE_ANON_KEY に貼り付けてください。   
+image_8697c8.png
+
+補足
+名称について：Supabaseの仕様変更により、従来の anon キーが現在はこの 「Publishable key」 という名称になっています（そのまま SUPABASE_ANON_KEY の欄に入れて正常に動きます）。
+
+下の「Secret keys」は使わない：一番下の sb_secret_... はサーバー専用の秘密鍵のため、ブラウザで動く config.js には絶対に貼り付けないでください。
+
+SUPABASE_URL の場所：もう1つの設定項目である [https://xxxx.supabase.co](https://xxxx.supabase.co) のURLは、左メニューの 「Data API」（または画面上部の緑色の 「Connect」 ボタン）からコピーできます。
+
+
+image_8697c8.png
+実行方法
+
+Supabaseのキー取得後、アプリを公開して夫婦のスマホで動かすまでの手順は以下の5ステップです。
+
+1. Supabase にデータ保存用のテーブルを作る（未実施の場合）
+Supabase の左メニューから 「SQL Editor」 を開き、前回お伝えした create table if not exists couple_expenses ... のSQLを貼り付けて 「Run」 をクリックします。
+
+確認: 左メニューの 「Table Editor」 を開き、couple_expenses というテーブルが作成されていれば完了です。
+
+2. config.js と index.html の2ファイルを用意する
+PCの任意のフォルダ（例：tatekae-app）内に、以下の2ファイルを保存します。
+
+config.js：先ほど確認した「Publishable key（sb_publishable_...）」と、Supabase 左メニュー「Data API」にある「Project URL（[https://xxxx.supabase.co](https://xxxx.supabase.co)）」を記入します。
+
+JavaScript
+const APP_CONFIG = {
+  SUPABASE_URL: 'https://あなたのID.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_830jZiUgBGTaeuZQmJgDIQ_EB6xp...',
+  INITIAL_CARRYOVER: 27017
+};
+index.html：1つ前の回答にある index.html のコードをそのまま保存します。
+
+確認: 同じフォルダの中に index.html と config.js の2つが並んでいることを確認します（この時点で index.html をダブルクリックしてブラウザで開くだけでもローカル動作確認ができます）。
+
+3. GitHub にリポジトリを作成してアップロードする
+GitHub にログインし、右上の 「＋」＞「New repository」 から新しいリポジトリ（例：tatekae-app、Public 設定）を作成します。
+
+画面の 「uploading an existing file」 をクリックし、index.html と config.js の2ファイルをドラッグ＆ドロップして 「Commit changes」 を押します（VS Code から git push しても構いません）。
+
+確認: リポジトリのトップ画面に index.html と config.js の2つが表示されていれば成功です。
+
+4. GitHub Pages でWebアプリを公開する
+リポジトリ上部のタブから 「Settings」 を開き、左メニューの 「Pages」 をクリックします。
+
+「Build and deployment」の Branch を None から main（フォルダは / (root) のまま）に変更し、「Save」 をクリックします。
+
+1〜2分ほど待ってからページを再読み込みします。
+
+確認: 画面上部に 「Your site is live at [https://ユーザー名.github.io/リポジトリ名/](https://ユーザー名.github.io/リポジトリ名/)」 というURLが表示されれば公開完了です。
+
+5. 夫婦それぞれのスマホで開いてホーム画面に追加する
+発行されたURLをLINEなどで共有し、夫婦それぞれのスマホのブラウザ（Chrome / Safari）で開きます。
+
+動作確認として、品目に「テスト」、金額に「100」を入れて 「けいすけが立替」 をタップします。
+
+確認: すぐ下の履歴リストに「テスト ¥100」が追加され、上部の差額が ¥27,117 に変われば正常に連動しています（テストデータは右下の「削除」ボタンで消せます）。
+
+ブラウザのメニューから 「ホーム画面に追加」 を選ぶと、アプリアイコンとしてホーム画面から1タップで開けるようになります。
+
+あってる？操作できない
+
+スクリーンショットを見ると、index.html のコードが途中（「薬局」ボタンの行）で切れて保存されているため、その下にある入力欄・登録ボタン・履歴リストが表示されず操作できない状態になっています。   
+image_86a3a8.png
+
+直し方
+index.html を開いて中身をすべて消す
+エディタやメモ帳で index.html を開き、Ctrl + A（Macは Cmd + A）で全選択してから Delete キーで空にします。
+
+下のコードを最後までコピーして貼り付ける
+コード枠の右上にあるコピーボタンからコピーして貼り付け、一番下の行が </html> で終わっていることを確認して保存します（すでに GitHub にアップしている場合は、この index.html で上書きアップロードしてください）。
+
+HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -513,3 +2369,603 @@
   </script>
 </body>
 </html>
+正しく保存されると、「薬局」の横に「ガソリン」「100均」「外食」のボタンが並び、その下に「品目」「金額」の入力枠と青い「けいすけが立替」・ピンクの「あさみが立替」ボタン、さらに下に「立て替え履歴」のカードが表示されます。
+
+かわらない
+
+コピー＆ペーストの手間や途中切れを防ぐため、完成済みの index.html ファイル本体 を用意しました。
+
+HTML のアイコン
+index
+ HTML 
+変わらない原因と解決手順
+上の index.html をダウンロードして GitHub に上書きアップロードする
+
+コピー時に途中（「薬局」の行）で切れていた場合、このファイルをそのまま GitHub リポジトリへアップロード（上書き）すれば最後まで完全に反映されます。
+
+
+image_86aa89.png
+GitHub Pages の反映待ち（1〜2分）とキャッシュクリア
+
+GitHub にファイルを上げた直後は、裏側で公開用ページのビルドが走るため反映まで1〜2分ほどかかります（リポジトリ上部の 「Actions」タブ を開くと、ビルド中なら黄色い丸、完了すると緑色のチェックが表示されます）。
+
+緑色のチェックになったあと、ページを開いて Ctrl + Shift + R（スーパーリロード）を押すか、シークレットウィンドウで開き直すと入力欄と登録ボタンが表示されます。
+
+config.js の記述内容自体は正しく書けています。それでも「設定してください」と表示されるのは、ブラウザ側で config.js が読み込めていない（404エラー、または古いキャッシュが残っている）ためです。   
+image_969f81.png
+他 1 件
+
+以下の3点を順に確認してください。
+
+1. GitHub上のファイル名と場所を確認する（一番多い原因）
+GitHub Pages はファイル名の大文字・小文字を厳密に区別します。
+
+Config.js（先頭が大文字）や config.js.txt になっていないか確認し、必ずすべて小文字の config.js という名前で、index.html と同じ階層（ルート）に置いてください。
+
+2. ブラウザで直接 config.js が見えるか確認する
+アプリを開いているブラウザのアドレスバーで、URLの末尾に config.js を足してアクセスしてみてください。
+
+例：[https://ユーザー名.github.io/リポジトリ名/config.js](https://ユーザー名.github.io/リポジトリ名/config.js)
+
+判断基準：
+
+設定したコードの文字列が表示される → ファイル配置は正常です（次の「3」へ）。
+
+「404 File not found」が出る → ファイル名が違うか、GitHubへのアップロード（Commit）がまだ完了していません。
+
+3. GitHub Pages の反映完了後にスーパーリロードする
+GitHub リポジトリ上部の 「Actions」タブ を開き、最新の処理が緑色のチェック（完了）になっていることを確認します（アップロード後1〜2分かかります）。
+
+アプリの画面に戻り、Ctrl + Shift + R（Macは Cmd + Shift + R）でキャッシュを無視して再読み込みします。
+
+再読み込み後、赤文字のエラーが消えて「新規の立て替えはまだありません」と表示されれば接続完了です。
+
+ブラウザで直接 config.js が見える
+
+赤文字が消えない
+
+原因は、config.js で const APP_CONFIG = ... と定義した変数が JavaScript の仕様上 window.APP_CONFIG に紐づかず、index.html 側で window.APP_CONFIG を参照した際に未定義（空）と判定されていたことです。
+
+config.js 側の const APP_CONFIG をそのまま読み込めるように修正した index.html を用意しました（今ある config.js は書き換えずにそのまま使えます）。
+
+HTML のアイコン
+index
+ HTML 
+修正版の index.html をダウンロードして GitHub に上書きアップロードする
+
+リポジトリ内の既存の index.html をこのファイルで上書きし、「Commit changes」を押します（config.js は現在のままで変更不要です）。
+
+確認方法：リポジトリの 「Actions」タブ を開き、最新のビルドが緑色のチェックマーク（完了）になるまで1〜2分待ちます。
+
+ブラウザをスーパーリロードして表示を確認する
+
+アプリのURLを開き、Ctrl + Shift + R（Macは Cmd + Shift + R）で再読み込みします。
+
+確認方法：赤文字の「※ config.js 内の…」が消えて「新規の立て替えはまだありません」と表示され、品目と金額を入れて「けいすけが立替」または「あさみが立替」を押した際に下の履歴へ追加されれば完了です。
+
+
+
+
+
+
+
+Gemini は AI であり、不正確な情報を表示することがあります。
+
+Diagnosing web server exposure of configuration files
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>夫婦 立て替え管理</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --keisuke: #0284c7;
+      --keisuke-bg: #e0f2fe;
+      --asami: #e11d48;
+      --asami-bg: #ffe4e6;
+      --primary: #0f766e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .summary-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, #0f766e, #0369a1);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+      margin-bottom: 14px;
+    }
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .summary-label { font-size: 12px; opacity: 0.9; }
+    .diff-amount { font-size: 28px; font-weight: 800; letter-spacing: 0.5px; }
+    .settle-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .settle-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .details-toggle {
+      font-size: 11px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .breakdown {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      background: rgba(0,0,0,0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.6;
+    }
+    .breakdown.open { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:active { background: #e2e8f0; }
+    .input-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input[type="text"], input[type="number"], input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .date-row {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-row label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .date-row input[type="date"] {
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-payer {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .btn-payer:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-keisuke { background: var(--keisuke); }
+    .btn-asami { background: var(--asami); }
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .history-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .item-left { flex: 1; min-width: 0; }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge-keisuke { background: var(--keisuke-bg); color: var(--keisuke); }
+    .badge-asami { background: var(--asami-bg); color: var(--asami); }
+    .item-date { font-size: 11px; color: var(--muted); }
+    .item-name {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .item-amount {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .item-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-mini:active { background: #e2e8f0; }
+    .btn-del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="summary-sticky">
+      <div class="summary-top">
+        <div>
+          <div class="summary-label">現在の差額（けいすけ − あさみ）</div>
+          <div class="diff-amount" id="totalDiffDisplay">¥27,017</div>
+        </div>
+        <button class="details-toggle" onclick="toggleBreakdown()">内訳を見る</button>
+      </div>
+      <div class="settle-box">
+        <span>折半の精算目安</span>
+        <span class="settle-badge" id="settleDisplay">あさみ → けいすけ ¥13,509</span>
+      </div>
+      <div class="breakdown" id="breakdownBox">
+        <div>・立替2 繰越差額：<strong>¥27,017</strong></div>
+        <div style="font-size:11px; opacity:0.85;">（けいすけ 1,291,920円 − あさみ 1,284,830円 ＋ 前回old 19,927円）</div>
+        <div>・新規 けいすけ合計：<strong id="newKeisukeSum">¥0</strong></div>
+        <div>・新規 あさみ合計：<strong id="newAsamiSum">¥0</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">新規立て替えを追加</div>
+      <div class="chips">
+        <button type="button" class="chip" onclick="setItem('スーパー')">スーパー</button>
+        <button type="button" class="chip" onclick="setItem('西松屋')">西松屋</button>
+        <button type="button" class="chip" onclick="setItem('薬局')">薬局</button>
+        <button type="button" class="chip" onclick="setItem('ガソリン')">ガソリン</button>
+        <button type="button" class="chip" onclick="setItem('100均')">100均</button>
+        <button type="button" class="chip" onclick="setItem('外食')">外食</button>
+      </div>
+      <div class="input-row">
+        <input type="text" id="itemInput" placeholder="品目（例：スーパー）" />
+        <input type="number" id="amountInput" inputmode="numeric" placeholder="金額（円）" />
+      </div>
+      <div class="date-row">
+        <label for="dateInput">日付</label>
+        <input type="date" id="dateInput" />
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-payer btn-keisuke" onclick="addExpense('けいすけ')">けいすけが立替</button>
+        <button type="button" class="btn-payer btn-asami" onclick="addExpense('あさみ')">あさみが立替</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="history-header">
+        <span class="card-title" style="margin:0;">立て替え履歴（新しい順）</span>
+        <button class="btn-mini" onclick="loadExpenses()">🔄 更新</button>
+      </div>
+      <div id="historyList">
+        <div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">読み込み中...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const config = (typeof APP_CONFIG !== 'undefined') ? APP_CONFIG : (window.APP_CONFIG || {});
+    const SUPABASE_URL = config.SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY || '';
+    const INITIAL_CARRYOVER = Number(config.INITIAL_CARRYOVER ?? 27017);
+
+    let db = null;
+    if (SUPABASE_URL && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    function setTodayDate() {
+      const now = new Date();
+      const jst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+      document.getElementById('dateInput').value = jst.toISOString().split('T')[0];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function toggleBreakdown() {
+      document.getElementById('breakdownBox').classList.toggle('open');
+    }
+
+    function setItem(name) {
+      document.getElementById('itemInput').value = name;
+      document.getElementById('amountInput').focus();
+    }
+
+    function formatYen(num) {
+      return '¥' + Math.round(num).toLocaleString('ja-JP');
+    }
+
+    async function loadExpenses() {
+      const listEl = document.getElementById('historyList');
+      if (!db) {
+        listEl.innerHTML = '<div style="color:#dc2626; font-size:13px; padding:12px;">※ config.js 内の SUPABASE_URL と SUPABASE_ANON_KEY を設定してください。</div>';
+        return;
+      }
+
+      const { data, error } = await db
+        .from('couple_expenses')
+        .select('*')
+        .order('expense_date', { ascending: false })
+        .order('id', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = `<div style="color:#dc2626; font-size:13px;">読み込みエラー: ${error.message}</div>`;
+        return;
+      }
+
+      let kSum = 0;
+      let aSum = 0;
+
+      if (!data || data.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:20px; font-size:13px;">新規の立て替えはまだありません</div>';
+      } else {
+        listEl.innerHTML = data.map(row => {
+          if (row.payer === 'けいすけ') kSum += row.amount;
+          else aSum += row.amount;
+
+          const isKeisuke = row.payer === 'けいすけ';
+          const nextPayer = isKeisuke ? 'あさみ' : 'けいすけ';
+          return `
+            <div class="history-item">
+              <div class="item-left">
+                <div class="item-meta">
+                  <span class="badge ${isKeisuke ? 'badge-keisuke' : 'badge-asami'}">${row.payer}</span>
+                  <span class="item-date">${row.expense_date.replace(/-/g, '/')}</span>
+                </div>
+                <div class="item-name">${escapeHtml(row.item)}</div>
+              </div>
+              <div class="item-right">
+                <div class="item-amount">${formatYen(row.amount)}</div>
+                <div class="item-actions">
+                  <button class="btn-mini" onclick="swapPayer(${row.id}, '${nextPayer}')">⇄ ${nextPayer}へ</button>
+                  <button class="btn-mini" onclick="editItem(${row.id}, '${escapeHtml(row.item)}', ${row.amount})">編集</button>
+                  <button class="btn-mini btn-del" onclick="deleteExpense(${row.id}, '${escapeHtml(row.item)}')">削除</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const totalDiff = INITIAL_CARRYOVER + kSum - aSum;
+      const half = Math.round(Math.abs(totalDiff) / 2);
+
+      document.getElementById('newKeisukeSum').textContent = formatYen(kSum);
+      document.getElementById('newAsamiSum').textContent = formatYen(aSum);
+      document.getElementById('totalDiffDisplay').textContent = (totalDiff < 0 ? '-' : '') + formatYen(Math.abs(totalDiff));
+
+      const settleEl = document.getElementById('settleDisplay');
+      if (totalDiff > 0) {
+        settleEl.textContent = `あさみ → けいすけ ${formatYen(half)}`;
+      } else if (totalDiff < 0) {
+        settleEl.textContent = `けいすけ → あさみ ${formatYen(half)}`;
+      } else {
+        settleEl.textContent = '差額なし（¥0）';
+      }
+    }
+
+    async function addExpense(payer) {
+      if (!db) {
+        alert('config.js の設定を確認してください');
+        return;
+      }
+      const item = document.getElementById('itemInput').value.trim();
+      const amount = Number(document.getElementById('amountInput').value);
+      const expense_date = document.getElementById('dateInput').value;
+
+      if (!item) {
+        alert('品目を入力してください');
+        return;
+      }
+      if (!amount || amount <= 0) {
+        alert('金額を正しく入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .insert([{ expense_date, payer, item, amount }]);
+
+      if (error) {
+        alert('登録エラー: ' + error.message);
+        return;
+      }
+
+      document.getElementById('itemInput').value = '';
+      document.getElementById('amountInput').value = '';
+      showToast(`${payer}の立替（${item} ${formatYen(amount)}）を追加しました`);
+      loadExpenses();
+    }
+
+    async function swapPayer(id, nextPayer) {
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ payer: nextPayer })
+        .eq('id', id);
+
+      if (error) {
+        alert('更新エラー: ' + error.message);
+        return;
+      }
+      showToast(`支払者を「${nextPayer}」に変更しました`);
+      loadExpenses();
+    }
+
+    async function editItem(id, currentItem, currentAmount) {
+      const newItem = prompt('品目を修正:', currentItem);
+      if (newItem === null || newItem.trim() === '') return;
+      const newAmountStr = prompt('金額（半角数字）を修正:', currentAmount);
+      if (newAmountStr === null) return;
+      const newAmount = Number(newAmountStr);
+      if (!newAmount || newAmount <= 0) {
+        alert('金額は1以上の半角数字で入力してください');
+        return;
+      }
+
+      const { error } = await db
+        .from('couple_expenses')
+        .update({ item: newItem.trim(), amount: newAmount })
+        .eq('id', id);
+
+      if (error) {
+        alert('修正エラー: ' + error.message);
+        return;
+      }
+      showToast('内容を修正しました');
+      loadExpenses();
+    }
+
+    async function deleteExpense(id, item) {
+      if (!confirm(`「${item}」を削除しますか？`)) return;
+      const { error } = await db
+        .from('couple_expenses')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('削除エラー: ' + error.message);
+        return;
+      }
+      showToast('削除しました');
+      loadExpenses();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    setTodayDate();
+    loadExpenses();
+  </script>
+</body>
+</html>
+index.html
+「index.html」を表示しています。
